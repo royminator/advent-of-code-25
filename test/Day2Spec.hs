@@ -10,16 +10,30 @@ day2Spec :: Spec
 day2Spec = do
   describe "countInvalid" $ do
     it "11 - 22, should be 33" $ do
-      sumInvalid (Range "11" "22") `shouldBe` 33
+      sumInvalid isRepTwice (Range "11" "22") `shouldBe` 33
     it "95 - 115, should be 99" $ do
-      sumInvalid (Range "95" "115") `shouldBe` 99
+      sumInvalid isRepTwice (Range "95" "115") `shouldBe` 99
     it "998 - 1012, should be 101" $ do
-      sumInvalid (Range "998" "1012") `shouldBe` 1010
+      sumInvalid isRepTwice (Range "998" "1012") `shouldBe` 1010
     it "1188511880 - 1188511890, should be 1188511885" $ do
-      sumInvalid (Range "1188511880" "1188511890") `shouldBe` 1188511885
+      sumInvalid isRepTwice (Range "1188511880" "1188511890")
+        `shouldBe` 1188511885
   describe "part1 with example input" $ do
     it "should be example output" $ do
       part1 exampleInput `shouldBe` 1227775554
+  describe "isRepN" $ do
+    it "should be true" $ do
+      isRepN 11 `shouldBe` True
+    it "should be true" $ do
+      isRepN 22 `shouldBe` True
+    it "should be true" $ do
+      isRepN 111 `shouldBe` True
+    it "should be true" $ do
+      isRepN 1188511885 `shouldBe` True
+    it "should be false" $ do
+      isRepN 101 `shouldBe` False
+    it "should be false" $ do
+      isRepN 10 `shouldBe` False
 
 exampleInput :: Day2Input
 exampleInput =
