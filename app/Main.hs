@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Day1
+import Day2
 
 main :: IO ()
-main = readFile "res/day1.txt" >>= print . day1 . stringToInput
+main = readFile "res/day2.txt" >>= print . day2 . parseInput

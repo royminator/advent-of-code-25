@@ -4,7 +4,7 @@ module Day1
     Day1Result (..),
     Rotation (..),
     Direction (..),
-    stringToInput,
+    parseInput,
     countZero,
     countPasses,
     part1,
@@ -50,8 +50,8 @@ rotateDial ::
 rotateDial (Day1Input start rotations) countFn =
   foldl countFn (RotationState start 0) rotations
 
-stringToInput :: String -> Day1Input
-stringToInput s = Day1Input 50 $ map lineToRotation (lines s)
+parseInput :: String -> Day1Input
+parseInput s = Day1Input 50 $ map lineToRotation (lines s)
   where
     lineToRotation ('R' : xs) = Rotation R (read xs)
     lineToRotation ('L' : xs) = Rotation L (read xs)
